@@ -1,0 +1,19 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Data mentah & model weights (jangan pernah commit data asli/PII)
+*.parquet
+*.db
+*.sqlite
+*raw*
+*pii*
+outputs/
+models/
+
+# Environment
+.env
