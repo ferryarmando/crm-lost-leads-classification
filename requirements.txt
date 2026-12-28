@@ -1,0 +1,17 @@
+# Versions that produced docs/results_public.csv (Python 3.13)
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+xgboost==3.5.0
+
+# Plots, notebooks, tests
+matplotlib>=3.9
+seaborn>=0.13
+jupyter>=1.0.0
+pytest>=8
+
+# Notebook 03 and Parquet data
+torch>=2.1.0
+transformers>=4.41.0
+accelerate>=1.0
+pyarrow>=14.0.0

@@ -1,0 +1,21 @@
+protocol,model,model_name,accuracy_mean,accuracy_low,accuracy_high,macro_f1_mean,macro_f1_low,macro_f1_high,weighted_f1_mean,weighted_f1_low,weighted_f1_high
+grouped_cv,majority,Majority class,0.1429,0.1429,0.1429,0.0357,0.0357,0.0357,0.0357,0.0357,0.0357
+grouped_cv,rules,Keyword rules (no training),1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+grouped_cv,lr_word,TF-IDF word + LogReg,0.7343,0.6775,0.7714,0.7354,0.6787,0.7788,0.7354,0.6787,0.7788
+grouped_cv,lr_char,TF-IDF char + LogReg,0.6821,0.6286,0.7361,0.68,0.6287,0.7287,0.68,0.6287,0.7287
+grouped_cv,xgb_word,TF-IDF word + XGBoost,0.5221,0.4564,0.5721,0.4932,0.421,0.5449,0.4932,0.421,0.5449
+grouped_cv,bimodal_xgb,TF-IDF + tabular + XGBoost,0.4043,0.3571,0.4579,0.4102,0.361,0.4651,0.4102,0.361,0.4651
+grouped_cv,stage_only,Funnel stage only + LogReg,0.275,0.2354,0.3075,0.204,0.1689,0.2315,0.204,0.1689,0.2315
+typo_test,rules,Keyword rules (no training),0.5529,0.4707,0.6429,0.5886,0.496,0.6814,0.5886,0.496,0.6814
+typo_test,lr_word,TF-IDF word + LogReg,0.5421,0.4639,0.6218,0.5386,0.4544,0.62,0.5386,0.4544,0.62
+typo_test,lr_char,TF-IDF char + LogReg,0.6243,0.5286,0.7082,0.6231,0.523,0.7043,0.6231,0.523,0.7043
+typo_test,xgb_word,TF-IDF word + XGBoost,0.2814,0.2429,0.3436,0.2477,0.1944,0.3188,0.2477,0.1944,0.3188
+typo_test,bimodal_xgb,TF-IDF + tabular + XGBoost,0.265,0.2068,0.315,0.2526,0.1851,0.3158,0.2526,0.1851,0.3158
+unseen_keyword,lr_word,TF-IDF word + LogReg,0.5421,0.4707,0.5714,0.531,0.4667,0.5653,0.531,0.4667,0.5653
+unseen_keyword,lr_char,TF-IDF char + LogReg,0.48,0.4211,0.5436,0.4754,0.4176,0.5303,0.4754,0.4176,0.5303
+unseen_keyword,xgb_word,TF-IDF word + XGBoost,0.3229,0.2925,0.3571,0.2708,0.2286,0.3188,0.2708,0.2286,0.3188
+unseen_keyword,bimodal_xgb,TF-IDF + tabular + XGBoost,0.2879,0.2211,0.3436,0.2704,0.2172,0.3254,0.2704,0.2172,0.3254
+keyword_masked,lr_word,TF-IDF word + LogReg,0.3257,0.2632,0.3721,0.3269,0.2623,0.3773,0.3269,0.2623,0.3773
+keyword_masked,lr_char,TF-IDF char + LogReg,0.3536,0.3143,0.3932,0.355,0.3089,0.401,0.355,0.3089,0.401
+keyword_masked,xgb_word,TF-IDF word + XGBoost,0.2293,0.2,0.2789,0.1853,0.1427,0.2501,0.1853,0.1427,0.2501
+keyword_masked,bimodal_xgb,TF-IDF + tabular + XGBoost,0.2164,0.1714,0.2646,0.2032,0.1629,0.2427,0.2032,0.1629,0.2427

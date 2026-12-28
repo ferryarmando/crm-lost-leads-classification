@@ -1,0 +1,5 @@
+{
+  "internal_org_name": "\\bEXAMPLE_ORG\\b",
+  "internal_code": "\\bEXAMPLE_CODE_[0-9]+\\b",
+  "private_path": "D:[\\\\/]example_private_folder"
+}
