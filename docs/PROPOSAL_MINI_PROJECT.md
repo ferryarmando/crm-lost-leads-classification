@@ -53,7 +53,15 @@ Semua angka berikut berasal dari sampel sintetik publik (n = 70). Label sampel s
 | TF-IDF kata + XGBoost | 0,493 | 0,248 | 0,185 |
 | TF-IDF + tabular + XGBoost | 0,410 | 0,253 | 0,203 |
 
-Uji coba IndoBERT di Colab sebelumnya melaporkan 1,0000 pada 7.500 data uji. Angka tersebut tidak dipakai sebagai bukti: pembagian dilakukan per baris, dan untuk input Parquet labelnya dibuat oleh aturan dari teks yang sama. Eksperimen ulang dengan *pipeline* baru belum dilakukan.
+Uji coba IndoBERT di Colab sebelumnya melaporkan 1,0000 pada 7.500 data uji. Angka tersebut ditarik karena pembagian dilakukan per baris tanpa deduplikasi dan label berasal dari aturan pada teks yang sama. Pada eksperimen ulang di **Colab Tesla T4** setelah deduplikasi *near-duplicate* (**585** grup teks unik; *split* **409** train / **88** val / **88** test; `3 epoch`, `max_len=32`), kesepakatan terhadap aturan kata kunci adalah:
+
+| Sistem (`n test = 88` teks unik) | Accuracy (vs Aturan) | Macro F1 (vs Aturan) |
+|---|---:|---:|
+| `indobert` (`indobert-base-p1`, 3 epoch) | `0,6364` | `0,4997` |
+| `tfidf_logreg` | `0,8750` | `0,7824` |
+| `keyword_rules` | `0,9659` | `0,9718` |
+
+Penurunan skor ini membuktikan bahwa angka `1,0000` sebelumnya disebabkan oleh duplikasi teks di data latih dan uji. Akurasi nyata terhadap label manusia tetap menunggu penyelesaian *gold set*.
 
 ## 9. Rencana Implementasi dan Evaluasi
 - **M11:** proposal, EDA, *baseline* ML, evaluasi bebas teks kembar, CI.

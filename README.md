@@ -82,7 +82,18 @@ Angka lama (accuracy 0,8095 dari satu split 49/21) diganti karena hasil satu spl
 - untuk input Parquet, notebook lama hanya membaca kolom teks, sehingga label dibuat oleh aturan dari teks yang sama;
 - pembagian dilakukan per baris, sehingga teks kembar dapat berada di data latih dan data uji.
 
-Notebook sekarang membuang teks kembar sebelum membagi data, membandingkan IndoBERT dengan TF-IDF dan aturan pada data uji yang sama, menamai metrik sebagai *agreement* bila label berasal dari aturan, dan dapat menilai pada *gold set* (`CRM_GOLD_PATH`). **Versi baru ini belum dijalankan dengan IndoBERT asli**, jadi belum ada angka pengganti. CI hanya menguji jalannya kode dengan model mini acak.
+Notebook sekarang membuang teks kembar sebelum membagi data, membandingkan IndoBERT dengan TF-IDF dan aturan pada data uji yang sama, menamai metrik sebagai *agreement* bila label berasal dari aturan, dan dapat menilai pada *gold set* (`CRM_GOLD_PATH`). CI menguji jalannya kode dengan model mini acak.
+
+**Hasil Uji Coba Colab T4 GPU (Data Privat Terdeduplikasi):**
+Setelah pengelompokan *near-duplicate* (`585` grup teks unik; split `409` train / `88` val / `88` test; `indobenchmark/indobert-base-p1`, `3 epoch`, `max_len=32`, `Tesla T4`):
+
+| Sistem (`n test = 88` teks unik) | Accuracy (vs Aturan) | Macro F1 (vs Aturan) |
+|---|---:|---:|
+| `indobert` (`indobert-base-p1`, 3 epoch) | `0,6364` | `0,4997` |
+| `tfidf_logreg` | `0,8750` | `0,7824` |
+| `keyword_rules` | `0,9659` | `0,9718` |
+
+> **Makna ilmiah:** angka di atas adalah **kesepakatan terhadap aturan kata kunci** (bukan akurasi terhadap manusia). Penurunan IndoBERT dari `1,0000` menjadi `0,4997` membuktikan bahwa skor `1,0000` sebelumnya semata-mata berasal dari teks kembar yang bocor ke set uji. Angka akurasi nyata menunggu anotasi *gold set* manusia (`CRM_GOLD_PATH`).
 
 ## 7. Cara Mendapatkan Angka Akurasi (Gold Set)
 1. `python scripts/gold_set.py sample --data <data-privat.parquet> --n 400`

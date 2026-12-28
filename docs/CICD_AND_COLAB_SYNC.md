@@ -32,3 +32,13 @@ Setiap notebook memiliki tombol **Open in Colab**:
 - **03_indobert.ipynb:** `https://colab.research.google.com/github/ferryarmando/crm-lost-leads-classification/blob/main/03_indobert.ipynb`
 
 Saat dibuka di Colab, blok *bootstrap* otomatis melakukan `git clone` ke `/content/crm-lost-leads-classification` agar modul di `src/` langsung terbaca. Secara *default*, notebook menggunakan `data/sample_anon.csv`; untuk dataset riset privat di Google Drive, cukup set `os.environ["CRM_DATA_PATH"]` pada sesi Colab setelah *mount* Drive.
+
+---
+
+## 3. Best Practice Pemilihan Runtime Google Colab (`Python 3`)
+
+| Notebook | Beban Kerja Utama | Runtime Rekomendasi | Alasan Teknis |
+|---|---|---|---|
+| `01_eda.ipynb` | Baca Parquet, deduplikasi, agregasi & visualisasi | **CPU + High-RAM** | Komputasi Pandas/PyArrow berjalan di CPU; High-RAM mencegah OOM saat memuat dataset besar tanpa memboroskan *compute units* GPU. |
+| `02_baseline_tfidf.ipynb` | *Stratified Group 5-Fold CV × 20*, TF-IDF, LogReg & XGBoost (`hist`) | **CPU + High-RAM** | Pipeline `scikit-learn` & `XGBClassifier` berbasis CPU; High-RAM menjaga kestabilan memori matriks *sparse*. |
+| `03_indobert.ipynb` | Deduplikasi + *fine-tuning* `indobert-base-p1` (`max_len=32`, `fp16`) | **T4 GPU** *(atau **L4 GPU**)* **+ High-RAM** | VRAM T4 (15 GB) sudah sangat mencukupi untuk teks pendek `max_len=32`; A100/H100 tidak diperlukan dan TPU (`v5e-1`/`v6e-1`) tidak kompatibel langsung dengan PyTorch CUDA `Trainer`. |
