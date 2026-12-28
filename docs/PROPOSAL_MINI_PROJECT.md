@@ -25,10 +25,10 @@ Catatan alasan tersebut sangat tidak seragam: bercampur antara kode *workflow*, 
 
 ## 5. Tinjauan Pustaka
 - **Klasifikasi alasan dari teks nasabah:** Groll dkk. (2026) memakai alur dua tahap pada surat asuransi berbahasa Jerman; penulisnya menilai klasifikasi alasan pada tahap kedua masih lemah.
-- **Weak supervision:** Ratner dkk. (2017)† memperkenalkan pembuatan data latih dari fungsi pelabelan. Zhu dkk. (2023) menunjukkan pada tugas berbahasa Inggris bahwa keunggulan metode *weak supervision* bergantung pada validasi bersih.
+- **Weak supervision:** Ratner dkk. (2017) memperkenalkan paradigma *data programming* pada kerangka Snorkel yang mengubah *labeling functions* (heuristik/aturan) menjadi label latih probabilistik melalui *generative denoising*. Zhu dkk. (2023) menunjukkan pada tugas berbahasa Inggris bahwa keunggulan metode *weak supervision* bergantung pada validasi bersih.
 - **Kebocoran dan teks kembar:** Kapoor & Narayanan (2023) memetakan *leakage* sebagai sumber hasil yang tidak dapat direproduksi. Wardhana & Lestarini (2026) melaporkan skor SVM pada intent layanan pelanggan Indonesia turun ketika teks mirip dikelompokkan sebelum dibagi.
-- **Metode:** pembobotan istilah (Salton & Buckley, 1988)†, XGBoost (Chen & Guestrin, 2016)†, BERT (Devlin dkk., 2019)†, dan IndoNLU/IndoBERT (Wilie dkk., 2020)†.
-- **Landasan Teori RPS:** Géron (2019)†, Goldberg (2017)†, serta Goodfellow, Bengio, & Courville (2016)†.
+- **Metode:** evaluasi sistematis pembobotan istilah TF-IDF pada *vector space model* (Salton & Buckley, 1988), sistem *gradient tree boosting* yang skalabel (XGBoost; Chen & Guestrin, 2016), arsitektur *deep bidirectional Transformer* BERT (Devlin dkk., 2019), serta *benchmark* IndoNLU (12 tugas, korpus Indo4B ~4 miliar kata) dan model `indobert-base-p1` (Wilie dkk., 2020).
+- **Landasan Teori RPS:** Géron (2019), Goldberg (2017), serta Goodfellow, Bengio, & Courville (2016) sebagai buku acuan utama mata kuliah `SI_11250`.
 - **Celah yang dituju:** seberapa besar nilai tambah model di atas aturan kata kunci untuk alasan *lost leads* pembiayaan berbahasa Indonesia. Pencarian literatur belum sistematis, jadi celah ini belum dapat diklaim sebagai yang pertama.
 
 ## 6. Dataset dan Sumber Data
@@ -68,18 +68,16 @@ Uji coba IndoBERT di Colab sebelumnya melaporkan 1,0000 pada 7.500 data uji. Ang
 Kerangka klasifikasi 7 kategori dan *pipeline* evaluasinya sudah berjalan pada sampel publik. Belum ada bukti bahwa model lebih akurat daripada aturan kata kunci, karena label yang tersedia berasal dari atau sejalan dengan aturan itu. *Gold set* beranotasi manusia menjadi penentu tahap berikutnya.
 
 ## 11. Referensi
-- Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. *Proceedings of the 22nd ACM SIGKDD*, 785–794. https://doi.org/10.1145/2939672.2939785 †
-- Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. *Proceedings of NAACL-HLT 2019*, 4171–4186. https://doi.org/10.18653/v1/N19-1423 †
-- Géron, A. (2019). *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* (2nd ed.). O'Reilly Media. †
-- Goldberg, Y. (2017). *Neural Network Methods for Natural Language Processing*. Morgan & Claypool. https://doi.org/10.1007/978-3-031-02165-7 †
-- Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*. MIT Press. †
+- Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. *Proceedings of the 22nd ACM SIGKDD*, 785–794. https://doi.org/10.1145/2939672.2939785
+- Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. *Proceedings of NAACL-HLT 2019*, 4171–4186. https://doi.org/10.18653/v1/N19-1423
+- Géron, A. (2019). *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* (2nd ed.). O'Reilly Media.
+- Goldberg, Y. (2017). *Neural Network Methods for Natural Language Processing*. Morgan & Claypool. https://doi.org/10.1007/978-3-031-02165-7
+- Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*. MIT Press.
 - Groll, A., Punsmann, M., & Zeldin, L. (2026). Text data analysis and classification methods - Insights from customer letters in life insurance. *arXiv:2608.29699v1*. https://arxiv.org/html/2608.29699v1
 - Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns, 4*(9), 100804. https://doi.org/10.1016/j.patter.2023.100804
-- Ratner, A., Bach, S. H., Ehrenberg, H., Fries, J., Wu, S., & Ré, C. (2017). Snorkel: Rapid training data creation with weak supervision. *Proceedings of the VLDB Endowment, 11*(3), 269–282. https://doi.org/10.14778/3157794.3157797 †
-- Salton, G., & Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. *Information Processing & Management, 24*(5), 513–523. https://doi.org/10.1016/0306-4573%2888%2990021-0 †
+- Ratner, A., Bach, S. H., Ehrenberg, H., Fries, J., Wu, S., & Ré, C. (2017). Snorkel: Rapid training data creation with weak supervision. *Proceedings of the VLDB Endowment, 11*(3), 269–282. https://doi.org/10.14778/3157794.3157797
+- Salton, G., & Buckley, C. (1988). Term-weighting approaches in automatic text retrieval. *Information Processing & Management, 24*(5), 513–523. https://doi.org/10.1016/0306-4573%2888%2990021-0
 - Wardhana, P. C., & Lestarini, D. (2026). Informal language normalization in Indonesian customer service intent classification: SVM vs. IndoBERT. *Journal of Applied Informatics and Computing, 10*(6), 6310–6323. https://doi.org/10.30871/jaic.v10i6.14240
-- Wilie, B., Vincentio, K., Winata, G. I., Cahyawijaya, S., Li, X., Lim, Z. Y., Soleman, S., Mahendra, R., Fung, P., Bahar, S., & Purwarianti, A. (2020). IndoNLU: Benchmark and resources for evaluating Indonesian natural language understanding. *Proceedings of AACL-IJCNLP 2020*, 843–857. https://doi.org/10.18653/v1/2020.aacl-main.85 †
+- Wilie, B., Vincentio, K., Winata, G. I., Cahyawijaya, S., Li, X., Lim, Z. Y., Soleman, S., Mahendra, R., Fung, P., Bahar, S., & Purwarianti, A. (2020). IndoNLU: Benchmark and resources for evaluating Indonesian natural language understanding. *Proceedings of AACL-IJCNLP 2020*, 843–857. https://doi.org/10.18653/v1/2020.aacl-main.85
 - Zhu, D., Shen, X., Mosbach, M., Stephan, A., & Klakow, D. (2023). Weaker than you think: A critical look at weakly supervised learning. *Proceedings of ACL 2023*, 14229–14253. https://doi.org/10.18653/v1/2023.acl-long.796
 - AWS Samples. (t.t.). *Churn prediction with text and interpretability* [Computer software]. GitHub. https://github.com/aws-samples/churn-prediction-with-text-and-interpretability
-
-† Keberadaan sumber sudah diperiksa, tetapi isinya belum dibaca penuh saat pembaruan ini. Baca dulu sebelum mengutip klaim yang lebih rinci.
